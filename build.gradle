@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.ncoaddonoptimizer'
+version = '0.2.0-dev'
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+repositories {
+    maven { url = 'https://maven.minecraftforge.net' }
+    maven { url = 'https://libraries.minecraft.net' }
+    mavenCentral()
+}
+
+configurations {
+    testImplementation.extendsFrom compileOnly
+}
+
+dependencies {
+    // Provided by the target Forge / Minecraft runtime.
+    compileOnly 'net.minecraftforge:forge:1.12.2-14.23.5.2860:universal'
+    compileOnly 'net.minecraft:launchwrapper:1.12'
+    compileOnly 'org.ow2.asm:asm-all:5.2'
+    testImplementation 'org.ow2.asm:asm-all:5.2'
+    testCompileOnly 'net.minecraft:launchwrapper:1.12'
+    testCompileOnly 'net.minecraftforge:forge:1.12.2-14.23.5.2860:universal'
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+compileTestJava {
+    options.encoding = 'UTF-8'
+}
+
+jar {
+    archiveName = 'NCOAddonOptimizer.jar'
+    manifest {
+        attributes(
+            'FMLCorePlugin': 'com.ncoaddonoptimizer.core.OptimizerCorePlugin',
+            'FMLCorePluginContainsFMLMod': 'false',
+            'Implementation-Title': 'NCOAddonOptimizer',
+            'Implementation-Version': project.version,
+            'Target-Minecraft-Version': '1.12.2',
+            'Target-Forge-Version': '14.23.5.2860'
+        )
+    }
+}
+
+// A dependency-free smoke test for the cache/fingerprint engine.
+task selfTest(type: JavaExec, dependsOn: testClasses) {
+    classpath = sourceSets.test.runtimeClasspath
+    main = 'com.ncoaddonoptimizer.cache.CacheSelfTest'
+}
+
+task transformerSelfTest(type: JavaExec, dependsOn: testClasses) {
+    classpath = sourceSets.test.runtimeClasspath
+    main = 'com.ncoaddonoptimizer.transform.TransformerSelfTest'
+}
+
+check.dependsOn selfTest, transformerSelfTest
