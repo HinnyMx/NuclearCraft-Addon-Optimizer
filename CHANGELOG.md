@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [0.21] - 2026-12-26
+## [0.2.1] - 2026-12-27
 
 ### Fixed
 - Prevented cache invalidation caused solely by file modification timestamp changes.
