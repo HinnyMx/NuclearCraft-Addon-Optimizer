@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.ncoaddonoptimizer'
-version = '0.2.0-dev'
+version = '0.21'
 
 sourceCompatibility = '1.8'
 targetCompatibility = '1.8'
@@ -37,7 +37,9 @@ compileTestJava {
 }
 
 jar {
-    archiveName = 'NCOAddonOptimizer.jar'
+    baseName = 'NCOAddonOptimizer'
+    version = '0.21'
+    archiveName = 'NCOAddonOptimizer-0.21.jar'
     manifest {
         attributes(
             'FMLCorePlugin': 'com.ncoaddonoptimizer.core.OptimizerCorePlugin',

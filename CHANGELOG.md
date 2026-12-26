@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.21] - 2026-12-26
+
+### Fixed
+- Prevented cache invalidation caused solely by file modification timestamp changes.
+
+### Improved
+- Improved ContentTweaker lifecycle caching to skip redundant backup, copy, restore, and cleanup operations when cached content is unchanged.
+
 ## [0.2.0-dev] - 2026-12-16
 
 ### Added
